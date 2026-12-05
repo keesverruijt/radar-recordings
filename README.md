@@ -70,3 +70,12 @@ that runs mayara.
   except own ship's, timed by the report's position timestamp, so it opens
   with reports from before the capture. KIAPA NUI (MMSI 367589460) lies
   141 m off and MMSI 368383510 383 m off; both report every three minutes.
+
+## raymarine/RD418HD/nobby444/rd418hd-e90w.pcap.gz
+
+An RD418HD radome on SeaTalkHS behind an E90W, recorded for mayara-server
+issue #928: 14 s of the radome's own traffic (10.3.21.151), with no packets
+from the MFD. Its "Digital Radar" identity beacon (subtype 0x0a) is 54
+bytes, two short of the usual 56. Also in the capture: the address beacons
+(subtypes 0x01, 0x1b and 0x24) and the report/spoke stream to
+224.98.178.226:2572.
