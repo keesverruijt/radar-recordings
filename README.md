@@ -79,3 +79,15 @@ from the MFD. Its "Digital Radar" identity beacon (subtype 0x0a) is 54
 bytes, two short of the usual 56. Also in the capture: the address beacons
 (subtypes 0x01, 0x1b and 0x24) and the report/spoke stream to
 224.98.178.226:2572.
+
+## koden/mds51r/mds51r-session.pcap.gz
+
+A Koden MDS-51R 4 kW dome on an MDS5 control box (192.168.0.1, MAC
+00:0d:8e:00:00:42, ROM C), recorded in the radar lab for mayara-server
+PR #935 with mayara as its client (192.168.0.200). 3½ minutes from
+power-on: the 115 s warm-up, standby, transmit at 1/8 NM, 1 NM and 3 NM,
+and standby again. Images are 512 × 4096, 4 spokes to a 1068-byte frame.
+Once its client asks, the radar sends nothing by broadcast: everything is
+unicast to 192.168.0.200:10001 (and a few packets to 192.168.4.200, the
+client's other address on the link). mayara-server's fixture generator
+readdresses those packets to 255.255.255.255:10001 for its replay test.
