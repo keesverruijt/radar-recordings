@@ -112,3 +112,24 @@ mayara-server issue #929: 3–4 minutes, 2,421 packets. The radar, the 4008
 heartbeat, 24 bytes to 239.254.2.2:50050 every 5 s, with no unique id.
 The radar transmits in two short bursts about 70 s apart, with spokes on
 239.254.2.0:50100. There is no command traffic.
+
+## navico/halo/halo20plus-zeus3-*.pcap.gz, halo20plus-every-setting-mayara.pcap.gz, navico/4g/4g-zeus3-menus.pcap.gz
+
+A HALO20+ (firmware 7.2.0) aboard a sailing yacht, and the radar lab's 4G,
+each worked from a B&G Zeus3 over a relay, contributed by the reporter of
+mayara-server issues #941, #943, #944 and #950 (December 2026). These are the
+protocol only: what the radar reported, and what the Zeus3 (192.168.178.84)
+or mayara (192.168.178.47) sent to the radar's multicast groups. The relay
+gives the radar the address 10.0.0.1. The radar picture (the spoke streams)
+is left out, and the HALO's serial number is altered to 1999990007; the 4G's
+is its own. Rewritten from raw-IP captures as Ethernet frames with zeroed
+MAC addresses, and UDP checksums cleared where the serial was changed.
+
+- `halo20plus-zeus3-menus` (51 min): nearly every Zeus3 menu for the HALO,
+  one setting at a time, the Zone 1 alarm included.
+- `halo20plus-every-setting-mayara` (15 min): a script sets every control
+  on ranges A and B through mayara, then puts each back.
+- `halo20plus-zeus3-power-save` (60 min): range B beside A, the HALO's own
+  functions and Power Save cycles.
+- `4g-zeus3-menus` (15 min): the 4G's menus from the Zeus3, with target
+  boost, target expansion and sea clutter Harbour and Offshore.
