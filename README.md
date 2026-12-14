@@ -91,3 +91,24 @@ Once its client asks, the radar sends nothing by broadcast: everything is
 unicast to 192.168.0.200:10001 (and a few packets to 192.168.4.200, the
 client's other address on the link). mayara-server's fixture generator
 readdresses those packets to 255.255.255.255:10001 for its replay test.
+
+## raymarine/Raymarine_E-120_Analogue/spidgrou/e120-rd424.pcap.gz
+
+An analog RD424 radome (4 kW) shared over SeaTalkHS by an E120 Classic
+(10.0.236.163), contributed by the reporter of mayara-server issue #926,
+with OpenCPN's radar_pi driving the radar and mayara stopped. Filtered to
+`host 10.0.236.163`. About 10 s of standby, a minute of transmit with one
+range change and one gain change, then 10 s of standby again. Its identity
+beacon has subtype 0x00, where the E120 of issue #579 sends 0x01. Reports
+and spokes share 224.29.148.101:2564, heading goes to
+224.29.148.100:2563, and commands to 10.0.236.163:2057.
+
+## garmin/gmr18hd/gmr18hd.pcap.gz
+
+A Garmin GMR 18 HD (firmware 3.60, 172.16.2.0) connected to a GPSMAP 4008,
+captured unfiltered on a spare port of the 4008 by the reporter of
+mayara-server issue #929: 3–4 minutes, 2,421 packets. The radar, the 4008
+(172.16.6.0) and a third device (172.16.7.0) all send the older V1 CDM
+heartbeat, 24 bytes to 239.254.2.2:50050 every 5 s, with no unique id.
+The radar transmits in two short bursts about 70 s apart, with spokes on
+239.254.2.0:50100. There is no command traffic.
