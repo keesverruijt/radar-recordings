@@ -120,16 +120,18 @@ each worked from a B&G Zeus3 over a relay, contributed by the reporter of
 mayara-server issues #941, #943, #944 and #950 (December 2026). These are the
 protocol only: what the radar reported, and what the Zeus3 (192.168.178.84)
 or mayara (192.168.178.47) sent to the radar's multicast groups. The relay
-gives the radar the address 10.0.0.1. The radar picture (the spoke streams)
-is left out, and the HALO's serial number is altered to 1999990007; the 4G's
-is its own. Rewritten from raw-IP captures as Ethernet frames with zeroed
+gives the radar the address 10.0.0.1. None of them has a radar picture: three
+were recorded without one, and the spokes were removed from the one named
+`-no-spokes` to keep it small. The HALO's serial number is altered to
+1999990007; the 4G's is its own. Rewritten from raw-IP captures as Ethernet frames with zeroed
 MAC addresses, and UDP checksums cleared where the serial was changed.
 
 - `halo20plus-zeus3-menus` (51 min): nearly every Zeus3 menu for the HALO,
   one setting at a time, the Zone 1 alarm included.
 - `halo20plus-every-setting-mayara` (15 min): a script sets every control
   on ranges A and B through mayara, then puts each back.
-- `halo20plus-zeus3-power-save` (60 min): range B beside A, the HALO's own
-  functions and Power Save cycles.
+- `halo20plus-zeus3-power-save-no-spokes` (60 min): range B beside A, the
+  HALO's own functions and Power Save cycles. Recorded while transmitting;
+  its 1.5 GB of spokes are removed.
 - `4g-zeus3-menus` (15 min): the 4G's menus from the Zeus3, with target
   boost, target expansion and sea clutter Harbour and Offshore.
