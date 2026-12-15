@@ -155,3 +155,23 @@ Doppler pixels appear while it is off.
 
 `0x00280030` is the Doppler setting; `0x00280031` says whether Doppler is
 active, which needs a speed over ground in `0x00280020`.
+
+## raymarine/Quantum2/E704980862751-mayara-lab/q24d-doppler-passage.*
+
+25 minutes of harbour traffic past the same Q24D, recorded on 2026-12-15 from
+15:59 UTC for mayara-server issue #837: Doppler on and active throughout, 11
+moving ships, some coming in and some leaving, and moored ones around them.
+Range 2778 m, coastal mode, manual gain 92, rain filter off. The radar stands
+still.
+
+- `.pcap.gz`: everything to and from the radar. mayara is the only client and
+  sends the boat data as `0x00280020`.
+- `-own-ship.csv`: the radar's fixed position, once a second.
+- `-ais.csv`: every AIS position report within 6 NM, stamped on arrival. Same
+  columns as the HALO 20+ files.
+
+The radar has a bearing alignment of -8° here, so spoke azimuth 0 points to
+65° true, the bow to 245°, which is also the heading in the boat data. Its
+no-transmit sector leaves about 160° to 326° true in view. Of 5,055 Doppler
+marks, 3,921 lie on seven of these ships and 99% of those have the right
+direction. The rest are on echoes without AIS.
