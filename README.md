@@ -174,4 +174,11 @@ The radar has a bearing alignment of -8° here, so spoke azimuth 0 points to
 65° true, the bow to 245°, which is also the heading in the boat data. Its
 no-transmit sector leaves about 160° to 326° true in view. Of 5,055 Doppler
 marks, 3,921 lie on seven of these ships and 99% of those have the right
-direction. The rest are on echoes without AIS.
+direction. Most of the rest fit ships that do have AIS: before their first or
+after their last report, or in the north-west (about 295-315° true), where
+echoes lie 10-15° anticlockwise of AIS. The raw spokes show that too, so it
+comes from the radar or its surroundings; the cause is not known. In the
+south-west they agree within 2°.
+
+Ignore the first AIS report of MMSI 244770838 (`t_ms` 1797350459992): its
+position is about two minutes old.
