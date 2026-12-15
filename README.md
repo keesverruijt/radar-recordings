@@ -135,3 +135,23 @@ MAC addresses, and UDP checksums cleared where the serial was changed.
   its 1.5 GB of spokes are removed.
 - `4g-zeus3-menus` (15 min): the 4G's menus from the Zeus3, with target
   boost, target expansion and sea clutter Harbour and Offshore.
+
+## raymarine/Quantum2/E704980862751-mayara-lab/q24d-doppler-approaching-*.pcap.gz
+
+A Quantum Q24D (E70498 0862751, 198.18.3.150) in the radar lab, recorded for
+mayara-server PR #968 on 2026-12-15 with mayara as its only client
+(198.18.0.2), so no Raymarine plotter is on the network. One ship comes in
+towards the radar and is marked approaching (`0xff` in the spokes). Each
+capture has Doppler on for 40 s, then off, on, off and on for 25 s each. No
+Doppler pixels appear while it is off.
+
+- `q24d-doppler-approaching-1` (2.5 min, range 2778 m): 844 approaching marks
+  from 1.20 to 0.96 NM. mayara's own boat data still has the id the radar
+  ignores (`0x28000018`); a script sends it as `0x00280020` alongside.
+- `q24d-doppler-approaching-2` (2.5 min, range 1852 m): 610 approaching marks
+  from 0.75 to 0.55 NM, with the build of PR #968 sending `0x00280020` itself.
+- `*-ais.csv`: that ship's AIS reports during the capture, as range and true
+  bearing from the radar. Spoke azimuth 0 points to 57° true.
+
+`0x00280030` is the Doppler setting; `0x00280031` says whether Doppler is
+active, which needs a speed over ground in `0x00280020`.
