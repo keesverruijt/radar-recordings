@@ -182,3 +182,33 @@ south-west they agree within 2°.
 
 Ignore the first AIS report of MMSI 244770838 (`t_ms` 1797350459992): its
 position is about two minutes old.
+
+## navico/lauwersoog/halo3006-lauwersoog-ais-20261225T131707Z*
+
+A shore-based HALO3000 (firmware 8.1.0, serial 2311951033, 192.168.1.179) at
+Lauwersoog harbour, 2026-12-25 13:17:07–13:37:07 UTC, recorded to test ARPA on
+difficult cases. Range A at 2 NM, range B at 16 NM, Doppler on for both.
+OpenCPN's radar_pi drives the radar and tracks targets at the same time.
+
+- `.pcap.gz`: the radar's beacon, report, command and spoke multicast, the
+  heading packets OpenCPN sends it, and OpenCPN's NMEA 0183 on UDP 10110 (own
+  position and AIS). Packet headers are rebuilt by the recorder.
+- `-own-ship.csv`: the station's position, once a second. It stands still at
+  53.4130 N, 6.2354 E, heading 29° true.
+- `-ais.csv`: every AIS position report, stamped on arrival. Same columns as
+  the HALO 20+ files.
+- `-radar-pi.csv`: radar_pi's own ARPA tracks, in the same columns. They are
+  in the pcap as AIVDM with made-up MMSIs from 500001 up; anything reading AIS
+  from the pcap should skip MMSIs below 1000000.
+
+Seconds below count from 13:17:07 UTC (`t_ms` 1798204627000).
+
+- MONNIK (MMSI 244710740) comes in at 8 kn and turns into the harbour. From
+  about 428 s its echo joins the harbour's.
+- MMSI 244100670 leaves at about 784 s, turns hard while speeding up to 22 kn
+  and passes about 75 m from buoy Z 15 at 930 s. Its echo is clear of the
+  harbour from about 890 s.
+
+The no-transmit sector blanks about 77° to 248° true. Echoes on range A lie
+about 1.3–1.8% short of AIS; radar_pi's tracks are corrected for that
+(`RangeAdjustment=18`), the spokes are not.
