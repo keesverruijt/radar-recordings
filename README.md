@@ -212,3 +212,14 @@ Seconds below count from 13:17:07 UTC (`t_ms` 1798204627000).
 The no-transmit sector blanks about 77° to 248° true. Echoes on range A lie
 about 1.3–1.8% short of AIS; radar_pi's tracks are corrected for that
 (`RangeAdjustment=18`), the spokes are not.
+
+## navico/lauwersoog/halo3006-lauwersoog-ais-20261225T143707Z*
+
+The same radar and settings, 2026-12-25 14:37:07–14:57:07 UTC, with the same
+four files (mayara-server issue #1030). MONNIK (MMSI 244710740) leaves the
+harbour at up to 11 kn: under way from about 60 s, clear of the harbour's
+echoes by about 245 s. In many sweeps a second, smaller Doppler echo lies
+beside it at the same range, anticlockwise.
+
+The radar's first beacon comes 11.6 s into the capture, so a replay needs
+longer than that to find the radar.
